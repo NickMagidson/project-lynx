@@ -56,6 +56,11 @@ export function createSatelliteRouter({ catalog, databaseUrl }: CreateSatelliteR
   });
 
   router.post('/omms', async (req, res, next) => {
+    if (process.env.NODE_ENV === 'production') {
+      res.sendStatus(404);
+      return;
+    }
+
     try {
       const validatedOmms = validateAndNormalizeOmms(req.body);
       
