@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../app.js';
 import { SatelliteCatalog } from '../services/satelliteCatalog.js';
 import { validOmm } from '../test/fixtures.js';
@@ -9,6 +9,7 @@ describe('satellite routes', () => {
   const apps: Array<ReturnType<typeof createTestApp>> = [];
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     for (const app of apps) {
       app.stop();
     }
@@ -157,6 +158,22 @@ describe('satellite routes', () => {
 
     expect(response.body).toMatchObject({
       error: 'at must be a valid ISO timestamp.',
+    });
+  });
+
+  it('rejects catalog writes in production without changing the catalog', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const { app } = createTrackedTestApp();
+
+    await request(app)
+      .post('/api/satellites/omms')
+      .send([{ ...validOmm, OBJECT_NAME: 'UNAUTHORIZED CHANGE' }])
+      .expect(404);
+
+    const response = await request(app).get('/api/satellites').expect(200);
+    expect(response.body).toMatchObject({
+      count: 1,
+      satellites: [expect.objectContaining({ name: 'ISS SAMPLE' })],
     });
   });
 

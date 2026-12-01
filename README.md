@@ -241,6 +241,6 @@ POST /api/satellites/omms
 }
 ```
 
-`POST /api/satellites/omms` lets a front end replace the active OMM set at runtime by sending one of the accepted OMM JSON shapes. Returns **202 Accepted** with a message and the current position snapshot.
+`POST /api/satellites/omms` is available only outside production. It replaces the active OMM set at runtime using one of the accepted OMM JSON shapes and returns **202 Accepted** with a message and the current position snapshot. When `NODE_ENV=production`, the endpoint returns **404 Not Found**; use the database import workflow to update the production catalog.
 
 Invalid OMM payloads return `400` with structured validation details.
