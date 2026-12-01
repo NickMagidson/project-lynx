@@ -106,15 +106,51 @@ cd project-lynx
 npm install
 npm run dev
 ```
-
+You should be good to go after this!
 
 ### Docker
-Make sure the Docker daemon is runnning. Start the dev environment.
+
+1. Make sure you have Docker installed and the daemon is running. Clone the repository and enter its directory:
+    ```sh
+    git clone https://github.com/NickMagidson/project-lynx.git
+    cd project-lynx
+    ```
+
+2. The defaults work without an `.env` file. To change ports, database credentials, the API URL, or the Cesium ion token, copy the example file and edit it:
+    ```sh
+    cp .env.example .env
+    ```
+
+3. Start the development stack:
+    ```sh
+    make dev
+    ```
+
+This builds the development images, starts PostgreSQL, runs database migrations, and starts the API and Vite frontend. It then follows the container logs. Docker installs the app dependencies in the containers, so you do not need to run `npm install` on your computer.
+
+* Open the frontend at [http://localhost:5173](http://localhost:5173). 
+* The API runs at [http://localhost:3000](http://localhost:3000).
+* Check [http://localhost:3000/health](http://localhost:3000/health) to confirm it is responding. 
+
+The sample OMM file supplies the initial satellite data. 
+
+Set `VITE_CESIUM_ION_ACCESS_TOKEN` in `.env` to get the Cesium globe working.
+
+To view the SQL data via Prisma:
 ```sh
-make dev
+make studio
 ```
 
-### Installation
+
+When your finished. Press `Ctrl+C` to stop following the logs. To stop the containers, run:
+
+```sh
+make down
+```
+
+PostgreSQL data remains in a Docker volume after `make down`.
+
+<!-- ### Installation
 
 1. Get a free API Key at [https://example.com](https://example.com)
 2. Clone the repo
@@ -133,7 +169,7 @@ make dev
    ```sh
    git remote set-url origin https://github.com/NickMagidson/project-lynx.git
    git remote -v # confirm the changes
-   ```
+   ``` -->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
