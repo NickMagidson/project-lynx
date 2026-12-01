@@ -14,6 +14,7 @@ export interface ImportSpaceTrackGpOptions extends SpaceTrackGpQueryOptions {
   credentials: SpaceTrackCredentials;
   databaseUrl: string | null;
   batchSize?: number;
+  onMilestone?: (count: number) => void;
   dependencies?: ImportSpaceTrackGpDependencies;
 }
 
@@ -39,12 +40,18 @@ async function saveOmmsInBatches(
   omms: NormalizedOmmRecord[],
   batchSize: number,
   saveBatch: typeof saveOmms,
+  onMilestone?: (count: number) => void,
 ): Promise<number> {
   let savedCount = 0;
+  let nextMilestone = 1_000;
 
   for (let index = 0; index < omms.length; index += batchSize) {
     const batch = omms.slice(index, index + batchSize);
     savedCount += await saveBatch(databaseUrl, batch);
+    while (savedCount >= nextMilestone) {
+      onMilestone?.(nextMilestone);
+      nextMilestone += 1_000;
+    }
   }
 
   return savedCount;
@@ -54,6 +61,7 @@ export async function importSpaceTrackGpOmms({
   credentials,
   databaseUrl,
   batchSize = DEFAULT_BATCH_SIZE,
+  onMilestone,
   dependencies = defaultDependencies,
   ...queryOptions
 }: ImportSpaceTrackGpOptions): Promise<ImportSpaceTrackGpResult> {
@@ -68,7 +76,7 @@ export async function importSpaceTrackGpOmms({
     ...queryOptions,
   });
   const omms = validateAndNormalizeOmms(payload);
-  const savedCount = await saveOmmsInBatches(databaseUrl, omms, batchSize, dependencies.saveOmms);
+  const savedCount = await saveOmmsInBatches(databaseUrl, omms, batchSize, dependencies.saveOmms, onMilestone);
 
   return {
     fetchedCount: omms.length,
