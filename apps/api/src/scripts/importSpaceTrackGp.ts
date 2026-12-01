@@ -34,6 +34,7 @@ async function main(): Promise<void> {
       password: readRequiredEnv('SPACE_TRACK_PASSWORD'),
     },
     databaseUrl: readRequiredEnv('DATABASE_URL'),
+    onMilestone: (count) => console.log(`${count.toLocaleString('en-US')} satellites loaded.`),
   };
   const limit = readOptionalPositiveIntegerEnv('SPACE_TRACK_GP_LIMIT');
   const epochDaysBack = readOptionalPositiveIntegerEnv('SPACE_TRACK_GP_EPOCH_DAYS_BACK');

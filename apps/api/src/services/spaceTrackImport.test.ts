@@ -11,6 +11,24 @@ function createOmm(noradCatId: number): NormalizedOmmRecord {
 }
 
 describe('importSpaceTrackGpOmms', () => {
+  it('reports each thousand saved records after its batch completes', async () => {
+    const fetchedOmms = Array.from({ length: 2_100 }, (_, index) => createOmm(index + 1));
+    const milestones: number[] = [];
+
+    await importSpaceTrackGpOmms({
+      databaseUrl: 'postgresql://example',
+      credentials: { identity: 'user@example.com', password: 'secret' },
+      batchSize: 1_500,
+      onMilestone: (count) => milestones.push(count),
+      dependencies: {
+        fetchGpOmms: async () => fetchedOmms,
+        saveOmms: async (_databaseUrl, omms) => omms.length,
+      },
+    });
+
+    expect(milestones).toEqual([1_000, 2_000]);
+  });
+
   it('validates fetched GP records and saves them in batches', async () => {
     const fetchedOmms = [createOmm(25544), createOmm(28492), createOmm(33591)];
     const fetchGpOmms = vi.fn().mockResolvedValue(fetchedOmms);

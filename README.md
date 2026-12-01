@@ -1,246 +1,273 @@
-# Satellite Server
+<a id="readme-top"></a>
 
-Small Express API that reads satellite OMM JSON, validates each record, converts it into a `satellite.js` satrec, and keeps current geodetic positions refreshed once per second.
+<!-- PROJECT LOGO -->
+<br />
+<div align="center">
+  <a href="https://github.com/NickMagidson/project-lynx">
+    <img src="./brand-kit/lynx-logo-clear.png" alt="Logo" height="140">
+  </a>
 
-## Setup
+<h3 align="center">Project: Lynx</h3>
 
+  <p align="center">
+    A realtime satellite tracker built in TypeScript and Cesium.
+    <br />
+    <!-- <a href="https://github.com/NickMagidson/project-lynx"><strong>Explore the docs »</strong></a> -->
+    <!-- <br /> -->
+    <!-- <br /> -->
+    <a href="https://lynxspace.onrender.com">View Demo</a>
+    &middot;
+    <a href="https://github.com/NickMagidson/project-lynx/issues/new?labels=bug">Report Bug</a>
+    &middot;
+    <a href="https://github.com/NickMagidson/project-lynx/issues/new?labels=enhancement">Request Feature</a>
+  </p>
+</div>
+
+
+
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+
+
+<!-- ABOUT THE PROJECT -->
+## About The Project
+
+[![Lynx Screenshot][product-screenshot]](https://lynxspace.onrender.com)
+
+Welcome! Lynx is an application that tracks objects in Earth's orbit. Everything from debris to commercial satellites.
+
+With an Express API, we ingest the orbital data in the OMM format and calculate the satellite positions with SGP4. From there, we serve to our React view. Making it a searchable satellite catalog on an interactive 3D globe.
+
+This has been one of those projects that has gone through many iterations over the past few years.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
+### Built With
+
+* [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+* [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/) 
+* [![TanStack Start](https://img.shields.io/badge/TanStack_Start-FF4154?style=for-the-badge&logo=tanstack&logoColor=white)](https://tanstack.com/start)
+* [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+* [![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+* [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+* [![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/) 
+* [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+* [![CesiumJS](https://img.shields.io/badge/CesiumJS-6CADDF?style=for-the-badge&logo=cesium&logoColor=white)](https://cesium.com/platform/cesiumjs/) 
+* [![satellite.js](https://img.shields.io/badge/satellite.js-1B365D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shashwatak/satellite-js)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
+<!-- GETTING STARTED -->
+## Getting Started
+
+There are two ways to start this app. The quick way which gives you a sample data set for basic testing and building features with less performance friction. And the full way, by running all Docker containers. Allowing full satellite catalogs of 30,000+ entities, db migrations, additonal services, etc.
+
+<!-- ### Prerequisites
+
+This is an example of how to list things you need to use the software and how to install them.
+* npm
+  ```sh
+  npm install npm@latest -g
+  ``` -->
+
+### Quickstart
+Starts the app with 200 sample OMMs.
 ```sh
+git clone https://github.com/NickMagidson/project-lynx.git
+cd project-lynx
 npm install
-npm run build
-npm --workspace apps/api start
-```
-
-By default the server runs on `http://localhost:3000` and loads `apps/api/data/omm.sample.json`.
-
-## Repo Structure
-
-```txt
-apps/api        Express API — OMM ingest, SGP4 propagation, REST
-apps/frontend   TanStack Start + React — table UI, Cesium globe
-packages/db     Prisma + Postgres (omm_records)
-```
-
-The root `package.json` uses npm workspaces for `apps/*` and `packages/*`.
-
-## Documentation
-
-**AI assistants (Copilot, Cursor):** start at [`.github/copilot-instructions.md`](./.github/copilot-instructions.md).
-
-**Contributors:** workflow, architecture, and skills live in [`docs/`](./docs/README.md). Human setup and API reference remain in this file.
-
-For local host development, run the TypeScript source directly:
-
-```sh
 npm run dev
 ```
+You should be good to go after this!
 
-Check types without emitting compiled files:
+### Docker
 
+1. Make sure you have Docker installed and the daemon is running. Clone the repository and enter its directory:
+    ```sh
+    git clone https://github.com/NickMagidson/project-lynx.git
+    cd project-lynx
+    ```
+
+2. The defaults work without an `.env` file. To change ports, database credentials, the API URL, or the Cesium ion token, copy the example file and edit it:
+    ```sh
+    cp .env.example .env
+    ```
+
+3. Start the development stack:
+    ```sh
+    make dev
+    ```
+
+This builds the development images, starts PostgreSQL, runs database migrations, and starts the API and Vite frontend. It then follows the container logs. Docker installs the app dependencies in the containers, so you do not need to run `npm install` on your computer.
+
+* Open the frontend at [http://localhost:5173](http://localhost:5173). 
+* The API runs at [http://localhost:3000](http://localhost:3000).
+* Check [http://localhost:3000/health](http://localhost:3000/health) to confirm it is responding. 
+
+The sample OMM file supplies the initial satellite data. 
+
+Set `VITE_CESIUM_ION_ACCESS_TOKEN` in `.env` to get the Cesium globe working.
+
+To view the SQL data via Prisma:
 ```sh
-npm run typecheck
-```
-
-Use your own OMM file:
-
-```sh
-OMM_FILE=/absolute/path/to/omms.json npm --workspace apps/api start
-```
-
-Change the update interval:
-
-```sh
-UPDATE_INTERVAL_MS=1000 npm --workspace apps/api start
-```
-
-For large globe catalogs, disable scheduled server-side live position snapshots
-and let the frontend propagate from `/api/satellites/elements`:
-
-```sh
-LIVE_POSITION_REFRESH_ENABLED=false npm --workspace apps/api start
-```
-
-To profile large frontend catalogs, enable compact browser console timings:
-
-```sh
-VITE_SATELLITE_PERF_LOGS=true npm --workspace apps/frontend run dev
-```
-
-## Run with Docker Compose
-
-Copy [`.env.example`](./.env.example) to `.env` and set at least `POSTGRES_PASSWORD` (and matching `DATABASE_URL`) for anything beyond local defaults. **Important:** `VITE_API_URL` and `VITE_CESIUM_ION_ACCESS_TOKEN` are baked into the frontend at build time, so set them before running `docker compose up --build`.
-
-```sh
-cp .env.example .env
-# Edit .env: set POSTGRES_PASSWORD, VITE_API_URL (if not localhost:3000), etc.
-docker compose up -d --build
-curl http://localhost:3000/health
-docker compose ps
-```
-
-The full compose stack includes:
-- **API** (`:3000`) — Express + SGP4 propagation + Postgres
-- **Frontend** (`:5173`) — TanStack Start SSR server with Cesium globe
-- **Postgres** (`:5432`) — persistent satellite catalog
-
-The compose setup defaults `OMM_FILE` to `/app/apps/api/data/omm.sample.json` inside the API container. On startup, the API loads OMM records from Postgres when rows exist in `omm_records`; when the database is configured but empty, it seeds from `OMM_FILE` first; otherwise it reads `OMM_FILE` directly. See [`docs/DECISIONS.md`](./docs/DECISIONS.md) for the full load sequence.
-
-Set `CORS_ORIGIN` to your public frontend origin when the UI is not on `http://localhost:5173`. Compose defaults `LIVE_POSITION_REFRESH_ENABLED=false` so the API does not run the live position tick when the globe propagates from `/api/satellites/elements`.
-
-## Make targets
-
-```sh
-make help
-make install
-make dev
-make dev-image
-make up
-make down
-make logs
-make exec
-make psql
 make studio
-make clean
 ```
 
-`make dev` is the primary development entry point. It builds the dev images, starts the Docker development stack, and follows logs for the API and frontend dev servers.
+
+When your finished. Press `Ctrl+C` to stop following the logs. To stop the containers, run:
 
 ```sh
-make dev
+make down
 ```
 
-The API is exposed at `http://localhost:3000`, the frontend (dev mode) is exposed at `http://localhost:5173`, and Prisma Studio is available on demand at `http://localhost:5555` after running `make studio`. Inside the dev containers, Postgres is reachable at `postgres:5432` with `DATABASE_URL` from `.env` (default `postgresql://satellite:satellite@postgres:5432/satellite`). `make up`, `make down`, `make logs`, `make exec`, `make psql`, and `make studio` operate on the dev stack (API + frontend Vite dev servers). Use `make exec` when you need an interactive shell in the API container.
+PostgreSQL data remains in a Docker volume after `make down`.
 
-For **production Compose** (API + frontend + Postgres all in runtime mode), use `docker compose up -d --build` directly (not `make dev`). The production frontend runs TanStack Start's SSR server via `srvx`, not Vite dev. Production images are built from the multi-stage `Dockerfile` with `--target api-runtime` or `frontend-runtime` (see `docker-compose.yml`).
+<!-- ### Installation
 
-## Deploy on Render
+1. Get a free API Key at [https://example.com](https://example.com)
+2. Clone the repo
+   ```sh
+   git clone https://github.com/NickMagidson/project-lynx.git
+   ```
+3. Install NPM packages
+   ```sh
+   npm install
+   ```
+4. Enter your API in `config.js`
+   ```js
+   const API_KEY = 'ENTER YOUR API';
+   ```
+5. Change git remote url to avoid accidental pushes to base project
+   ```sh
+   git remote set-url origin https://github.com/NickMagidson/project-lynx.git
+   git remote -v # confirm the changes
+   ``` -->
 
-Render Docker services build the **last** Dockerfile stage (no `--target`). Use dedicated entrypoints that match the dashboard:
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-| Service | Dockerfile | Docker command (dashboard) |
-|---------|------------|----------------------------|
-| API (`lynxspace-api`) | `Dockerfile.api` | `node apps/api/dist/server.js` |
-| Frontend (`lynxspace`) | `Dockerfile.frontend` | `npx srvx --prod -s ../client dist/server/server.js` |
 
-Set frontend build-time env vars (`VITE_API_URL`, `VITE_CESIUM_ION_ACCESS_TOKEN`) on the frontend service. API env template: `.env.render.api` (gitignored when filled in).
 
-## Database Migrations
+<!-- USAGE EXAMPLES -->
+<!-- ## Usage
 
-Prisma lives in `packages/db`. Run migrations from the compose dev container so the default `DATABASE_URL` points at the compose Postgres service:
+Use this space to show useful examples of how a project can be used. Additional screenshots, code examples and demos work well in this space. You may also link to more resources.
 
-```sh
-make dev
-make exec
-npm run db:generate
-npm run db:migrate
-```
+_For more examples, please refer to the [Documentation](https://example.com)_
 
-Use `make studio` from the repo root to start Prisma Studio, then open `http://localhost:5555`. The API reads existing `omm_records` rows on startup and falls back to `OMM_FILE` when the table is empty.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+ -->
 
-## OMM JSON Shape
 
-The server accepts:
+<!-- ROADMAP -->
+<!-- ## Roadmap
 
-- a single OMM object
-- an array of OMM objects
-- `{ "satellites": [ ... ] }`
+- [ ] Feature 1
+- [ ] Feature 2
+- [ ] Feature 3
+    - [ ] Nested Feature
 
-Each OMM must include `NORAD_CAT_ID`; `satellite.js` uses it when creating the propagated satellite record.
+See the [open issues](https://github.com/NickMagidson/project-lynx/issues) for a full list of proposed features (and known issues).
 
-## Endpoints
+<p align="right">(<a href="#readme-top">back to top</a>)</p> -->
 
-```txt
-GET  /health
-GET  /api/satellites
-GET  /api/satellites/positions
-GET  /api/satellites/positions?at=2026-01-01T00:00:00Z
-GET  /api/satellites/elements
-GET  /api/satellites/:id/position
-GET  /api/satellites/:id/position?at=2026-01-01T00:00:00Z
-POST /api/satellites/omms
-```
 
-`GET /api/satellites` returns satellite metadata:
 
-```json
-{
-  "count": 1,
-  "satellites": [
-    {
-      "id": "28492",
-      "name": "HELIOS 2A",
-      "noradCatId": 28492,
-      "objectId": "2004-049A",
-      "epoch": "2025-03-26T05:19:34.116960",
-      "classification": "U",
-      "meanMotion": 15.00555103,
-      "inclinationDeg": 98.3164,
-      "eccentricity": 0.000583
-    }
-  ]
-}
-```
+<!-- CONTRIBUTING -->
+<!-- ## Contributing
 
-`GET /api/satellites/positions` returns the latest one-second cached positions.
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-`GET /api/satellites/positions?at=2026-01-01T00:00:00Z` propagates all satellites at the requested UTC timestamp without changing the live cache.
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+Don't forget to give the project a star! Thanks again!
 
-`GET /api/satellites/elements` returns validated OMM records for client-side globe propagation (web worker). The Cesium globe bootstraps from this endpoint once and does not poll `/positions`.
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-```json
-{
-  "count": 1,
-  "elements": [
-    {
-      "id": "25544",
-      "name": "ISS SAMPLE",
-      "omm": {
-        "NORAD_CAT_ID": 25544,
-        "OBJECT_NAME": "ISS SAMPLE",
-        "EPOCH": "2025-03-26T06:00:00.000000",
-        "MEAN_MOTION": 15.50015342
-      }
-    }
-  ]
-}
-```
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```json
-{
-  "updatedAt": "2026-05-29T12:00:00.000Z",
-  "propagatedAt": "2026-05-29T12:00:00.000Z",
-  "updateIntervalMs": 1000,
-  "count": 1,
-  "positions": [
-    {
-      "id": "28492",
-      "name": "HELIOS 2A",
-      "status": "ok",
-      "propagatedAt": "2026-05-29T12:00:00.000Z",
-      "geodetic": {
-        "latitudeDeg": 12.34,
-        "longitudeDeg": -56.78,
-        "altitudeKm": 701.23
-      },
-      "eci": {
-        "xKm": 1234.56,
-        "yKm": 2345.67,
-        "zKm": 3456.78
-      },
-      "ecf": {
-        "xKm": 1234.56,
-        "yKm": 2345.67,
-        "zKm": 3456.78
-      },
-      "velocityEci": {
-        "xKmPerSec": 1.23,
-        "yKmPerSec": 2.34,
-        "zKmPerSec": 3.45
-      }
-    }
-  ]
-}
-```
+### Top contributors:
 
-`POST /api/satellites/omms` is available only outside production. It replaces the active OMM set at runtime using one of the accepted OMM JSON shapes and returns **202 Accepted** with a message and the current position snapshot. When `NODE_ENV=production`, the endpoint returns **404 Not Found**; use the database import workflow to update the production catalog.
+<a href="https://github.com/NickMagidson/project-lynx/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NickMagidson/project-lynx" alt="contrib.rocks image" />
+</a> -->
 
-Invalid OMM payloads return `400` with structured validation details.
+
+
+<!-- LICENSE -->
+<!-- ## License
+
+Distributed under the project_license. See `LICENSE.txt` for more information.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p> -->
+
+
+
+<!-- CONTACT -->
+<!-- ## Contact
+
+Your Name - [@twitter_handle](https://twitter.com/twitter_handle) - email@email_client.com
+
+Project Link: [https://github.com/NickMagidson/project-lynx](https://github.com/NickMagidson/project-lynx)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p> -->
+
+
+
+<!-- ACKNOWLEDGMENTS -->
+<!-- ## Acknowledgments
+
+* []()
+* []()
+* []()
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p> -->
+
+
+
+<!-- MARKDOWN LINKS & IMAGES -->
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+[contributors-shield]: https://img.shields.io/github/contributors/NickMagidson/project-lynx.svg?style=for-the-badge
+[contributors-url]: https://github.com/NickMagidson/project-lynx/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/NickMagidson/project-lynx.svg?style=for-the-badge
+[forks-url]: https://github.com/NickMagidson/project-lynx/network/members
+[stars-shield]: https://img.shields.io/github/stars/NickMagidson/project-lynx.svg?style=for-the-badge
+[stars-url]: https://github.com/NickMagidson/project-lynx/stargazers
+[issues-shield]: https://img.shields.io/github/issues/NickMagidson/project-lynx.svg?style=for-the-badge
+[issues-url]: https://github.com/NickMagidson/project-lynx/issues
+[license-shield]: https://img.shields.io/github/license/NickMagidson/project-lynx.svg?style=for-the-badge
+[license-url]: https://github.com/NickMagidson/project-lynx/blob/master/LICENSE.txt
+[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
+[linkedin-url]: https://linkedin.com/in/linkedin_username
+[product-screenshot]: ./brand-kit/screenshot.png
+<!-- Shields.io badges. You can a comprehensive list with many more badges at: https://github.com/inttter/md-badges -->
